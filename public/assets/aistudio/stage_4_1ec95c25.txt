@@ -1,0 +1,61 @@
+# STAGE 4: RESPONSIVE NAVIGATION AND DASHBOARD
+
+## CONTEXT
+Continue from Stages 1–3.
+
+Read `INDEX.md` and review the documented dashboard and navigation requirements.
+
+## OBJECTIVE
+Implement responsive navigation and the student-facing CampusGenie dashboard.
+
+## REQUIREMENTS
+
+1. Implement the documented application navigation.
+2. Create reusable navigation components.
+3. Implement sidebar navigation where required.
+4. Implement responsive mobile navigation.
+5. Implement dashboard layout.
+6. Display documented features and dashboard information.
+7. Maintain active navigation states.
+8. Ensure routing works correctly.
+9. Preserve the four-colour design system.
+10. Use Playfair Display and Poppins typography.
+
+## INSTRUCTIONS
+
+- The initial interactive user role is Student.
+- Do not introduce faculty or administrator dashboards.
+- Do not add undocumented dashboard features.
+- Do not add unsupported college, course, department, semester, or year registration questions.
+- Keep navigation modular.
+- Preserve existing functionality.
+- Ensure mobile usability.
+- Do not connect live databases.
+
+## TESTING
+
+Test:
+- Navigation links.
+- Active states.
+- Route transitions.
+- Sidebar behaviour.
+- Mobile navigation.
+- Tablet layout.
+- Desktop layout.
+- Browser refresh.
+- Accessibility.
+- Regression testing of Stages 1–3.
+
+Use WCAG 2.2 AA and ISO/IEC/IEEE 29119 as reference targets.
+
+## COMPLETION REPORT
+
+Provide:
+1. Navigation implemented.
+2. Dashboard implemented.
+3. Responsive behaviour.
+4. Files created and modified.
+5. Test results.
+6. Regression results.
+
+Stop after Stage 4.

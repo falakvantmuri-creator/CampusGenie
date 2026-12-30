@@ -1,0 +1,57 @@
+# STAGE 1: PROJECT AUDIT AND DEVELOPMENT ENVIRONMENT
+
+## CONTEXT
+You are working on CampusGenie, an AI-powered campus assistant for students.
+
+Before development, understand the supplied project documentation, existing source code, HTML files, and project structure.
+
+## OBJECTIVE
+Audit the project and prepare a clear development foundation without unnecessarily modifying existing functionality.
+
+## REQUIREMENTS
+
+1. Read `INDEX.md` first.
+2. Use `INDEX.md` to locate all relevant documentation.
+3. Review the supplied project documents and existing code.
+4. Identify the existing frontend, backend, APIs, integrations, and dependencies.
+5. Identify documented MVP features and future enhancements.
+6. Identify existing Gemini, MongoDB, and Pinecone integration points.
+7. Record existing functionality and potential regressions.
+8. Prepare a modular implementation plan for all 20 stages.
+9. Keep database integration scheduled for the final database stages.
+10. Prepare database-ready architecture using interfaces, services, repositories, and mock data where appropriate.
+
+## INSTRUCTIONS
+
+- Do not invent features or requirements.
+- Treat existing HTML as the UI reference.
+- Preserve existing content and functionality.
+- Do not perform unnecessary redesigns.
+- Do not introduce unrelated dependencies.
+- Do not connect live databases prematurely.
+- Use simple, maintainable code.
+- Identify incomplete or placeholder features accurately.
+
+## TESTING
+
+- Inspect the existing project.
+- Run available baseline tests.
+- Verify the development environment.
+- Record existing errors before modifications.
+- Establish a regression testing baseline.
+
+Use ISO/IEC/IEEE 29119 and ISO/IEC 25010 as software quality and testing references.
+
+## COMPLETION REPORT
+
+Provide:
+1. Project structure.
+2. Documentation reviewed.
+3. Existing features.
+4. Existing integrations.
+5. Missing or incomplete functionality.
+6. Development environment status.
+7. Stage-wise implementation plan.
+8. Baseline testing results.
+
+Stop after Stage 1.

@@ -1,0 +1,62 @@
+# STAGE 5: FRONTEND STATE AND REUSABLE INFRASTRUCTURE
+
+## CONTEXT
+Continue from Stages 1–4.
+
+Read `INDEX.md` first and review the relevant frontend architecture documentation.
+
+## OBJECTIVE
+Build reusable frontend infrastructure for state management, API communication, validation, error handling, and application configuration.
+
+## REQUIREMENTS
+
+1. Establish a consistent state management approach.
+2. Create reusable hooks where necessary.
+3. Create centralized API configuration.
+4. Implement reusable API service utilities.
+5. Establish common loading states.
+6. Establish common error handling.
+7. Implement reusable form validation utilities.
+8. Establish environment variable configuration.
+9. Prepare mock repositories and service interfaces.
+10. Maintain clear separation between UI and business logic.
+
+## INSTRUCTIONS
+
+- Follow the existing technology stack.
+- Prefer built-in functionality where sufficient.
+- Avoid unnecessary state management libraries.
+- Avoid duplicating existing services.
+- Keep code modular and simple.
+- Prepare database-ready infrastructure.
+- Do not connect MongoDB Atlas or Pinecone.
+- Do not expose secrets in frontend code.
+- Preserve existing Gemini integration boundaries.
+
+## TESTING
+
+Test:
+- State updates.
+- Reusable hooks.
+- API request handling.
+- API error handling.
+- Loading states.
+- Form validation.
+- Environment configuration.
+- Mock repository behaviour.
+- Regression testing of Stages 1–4.
+
+Use ISO/IEC/IEEE 29119, ISO/IEC 25010, and OWASP ASVS as reference targets.
+
+## COMPLETION REPORT
+
+Provide:
+1. State infrastructure.
+2. API infrastructure.
+3. Validation utilities.
+4. Error handling.
+5. Files created and modified.
+6. Tests performed.
+7. Regression results.
+
+Stop after Stage 5.

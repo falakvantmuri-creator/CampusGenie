@@ -1,0 +1,115 @@
+# STAGE 13: MULTILINGUAL AI ASSISTANT
+
+## CONTEXT
+
+Continue the CampusGenie project from Stages 1–12.
+
+Read `INDEX.md` first. Review documentation about multilingual support, supported Indian languages, AI behaviour, and user experience.
+
+## OBJECTIVE
+
+Implement multilingual interaction so students can communicate with CampusGenie in the languages supported by the project documentation.
+
+## REQUIREMENTS
+
+### 1. Language Support
+
+- Identify supported languages from documentation.
+- Do not invent additional supported languages.
+- Support Unicode input and output.
+- Handle language-specific characters correctly.
+- Preserve the original meaning of student queries.
+
+### 2. Language Selection
+
+Implement a language selection interface if required by the documentation.
+
+- Display supported languages.
+- Preserve selected language where appropriate.
+- Provide a default language based on documented requirements.
+- Allow language changes through the documented workflow.
+
+### 3. Gemini Integration
+
+- Reuse existing Gemini services.
+- Centralize multilingual prompt configuration.
+- Generate responses in the requested supported language.
+- Handle unsupported language requests gracefully.
+- Avoid unnecessary duplicate AI services.
+
+### 4. RAG Integration
+
+- Preserve document retrieval functionality.
+- Maintain source references.
+- Avoid fabricating translated document content.
+- Preserve factual meaning when generating multilingual answers.
+- Clearly handle missing or unavailable language support.
+
+### 5. Chatbot Integration
+
+- Integrate multilingual behaviour with the existing chatbot.
+- Preserve conversation management.
+- Ensure existing typed chat continues working.
+- Maintain existing loading and error handling.
+
+### 6. UI Design
+
+Follow the established CampusGenie design system.
+
+Ensure:
+- Unicode compatibility.
+- Proper text rendering.
+- Responsive layouts.
+- Accessible language controls.
+- Consistent typography and spacing.
+
+### 7. Scope Restrictions
+
+- Do not implement voice interaction in this stage.
+- Do not implement OCR.
+- Do not introduce undocumented translation providers.
+- Do not connect MongoDB or Pinecone.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Identify documented supported languages.
+3. Review existing Gemini and RAG services.
+4. Implement centralized language handling.
+5. Integrate with chatbot functionality.
+6. Preserve source attribution.
+7. Maintain existing functionality.
+
+## TESTING
+
+Test:
+
+- Every documented supported language.
+- Unicode input.
+- Unicode output.
+- Language switching.
+- Mixed-language input.
+- Empty input.
+- Unsupported languages.
+- Gemini response handling.
+- RAG source attribution.
+- Conversation history.
+- Regression of existing chatbot behaviour.
+
+Perform regression testing of Stages 1–12.
+
+Use ISO/IEC/IEEE 29119, ISO/IEC 25010, and WCAG 2.2 AA as reference targets.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. Supported languages.
+2. Language handling architecture.
+3. Gemini integration changes.
+4. RAG integration changes.
+5. Files created and modified.
+6. Tests performed.
+7. Regression results.
+
+Stop after Stage 13.

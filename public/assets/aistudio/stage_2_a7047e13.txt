@@ -1,0 +1,58 @@
+# STAGE 2: REACT ARCHITECTURE AND MODULARIZATION
+
+## CONTEXT
+Stage 1 project auditing is complete. Build upon the existing project and documentation.
+
+Read `INDEX.md` first and identify relevant architecture documentation.
+
+## OBJECTIVE
+Organize the existing application into a clean, modular, maintainable architecture.
+
+## REQUIREMENTS
+
+1. Follow the documented technology stack.
+2. Separate reusable UI components.
+3. Organize pages and layouts.
+4. Separate API communication from UI components.
+5. Organize services, utilities, hooks, and configurations.
+6. Establish clear frontend/backend boundaries.
+7. Implement routing according to documented requirements.
+8. Prepare database-ready repository and service interfaces.
+9. Use mock implementations where live database integration is not yet scheduled.
+10. Preserve existing integrations.
+
+## INSTRUCTIONS
+
+- Use a modular approach.
+- Prefer simple code over unnecessary abstractions.
+- Avoid creating excessively nested folders.
+- Do not duplicate existing functionality.
+- Do not rewrite working modules without a reason.
+- Maintain consistent naming conventions.
+- Follow existing project configuration.
+- Do not connect MongoDB or Pinecone.
+
+## TESTING
+
+- Test application startup.
+- Test routing.
+- Test component imports.
+- Test reusable components.
+- Test API service boundaries.
+- Test existing functionality.
+- Perform regression testing of Stage 1.
+
+Use ISO/IEC/IEEE 29119 and ISO/IEC 25010 as reference standards.
+
+## COMPLETION REPORT
+
+Provide:
+1. Architecture implemented.
+2. Folder structure.
+3. Files created.
+4. Files modified.
+5. Reusable modules.
+6. Testing results.
+7. Regression results.
+
+Stop after Stage 2.

@@ -1,0 +1,109 @@
+# STAGE 6: AUTHENTICATION UI AND AUTHENTICATION INFRASTRUCTURE
+
+## CONTEXT
+
+Continue the CampusGenie project from Stages 1–5.
+
+Read `INDEX.md` first. Use it to locate and review relevant authentication and security documentation.
+
+## OBJECTIVE
+
+Implement student authentication UI and modular authentication infrastructure while preparing for future database integration.
+
+## REQUIREMENTS
+
+### 1. Authentication UI
+
+Implement documented student authentication screens:
+
+- Student login.
+- Student registration.
+- Password visibility control.
+- Form validation.
+- Loading indicators.
+- Authentication error messages.
+- Logout functionality.
+
+Follow the existing UI design system.
+
+### 2. Authentication Infrastructure
+
+Implement:
+
+- Authentication service.
+- Authentication state management.
+- Session handling.
+- Route protection.
+- Reusable authentication utilities.
+- Centralized validation.
+- Error handling.
+
+### 3. Student Role
+
+- Implement only the documented Student role.
+- Do not introduce faculty or administrator dashboards.
+- Do not add college, course, department, semester, or academic-year questions unless explicitly required by the documentation.
+
+### 4. Security
+
+- Never expose passwords or secrets.
+- Never store plaintext passwords.
+- Follow secure authentication practices.
+- Do not implement custom cryptography.
+- Keep authentication logic separate from UI components.
+
+### 5. Database Preparation
+
+- Prepare repository and service interfaces.
+- Use mock authentication where required.
+- Do not connect MongoDB Atlas in this stage.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review existing authentication-related code.
+3. Reuse existing components.
+4. Implement modular authentication.
+5. Preserve existing application functionality.
+6. Avoid unrelated modifications.
+7. Follow the documented authentication flow.
+
+## TESTING
+
+Test:
+
+- Login validation.
+- Registration validation.
+- Invalid credentials.
+- Empty form submission.
+- Password visibility.
+- Logout.
+- Protected routes.
+- Session handling.
+- Error handling.
+- Authentication UI responsiveness.
+
+Perform regression testing of Stages 1–5.
+
+Use these as reference targets:
+
+- OWASP ASVS.
+- OWASP Authentication Cheat Sheet.
+- ISO/IEC 25010.
+- ISO/IEC/IEEE 29119.
+- WCAG 2.2 AA.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. Authentication features implemented.
+2. Files created.
+3. Files modified.
+4. Authentication architecture.
+5. Security considerations.
+6. Tests performed.
+7. Regression results.
+8. Confirmation that live database integration was not performed.
+
+Stop after Stage 6.

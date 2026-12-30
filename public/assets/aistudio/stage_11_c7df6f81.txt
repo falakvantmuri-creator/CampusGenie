@@ -1,0 +1,123 @@
+# STAGE 11: AI STUDY PLANNER
+
+## CONTEXT
+
+Continue the CampusGenie project from Stages 1–10.
+
+Read `INDEX.md` first. Use it to identify and review all relevant documentation about the AI Study Planner.
+
+## OBJECTIVE
+
+Implement a student-facing AI Study Planner that generates personalized study schedules based on documented student inputs and project requirements.
+
+## REQUIREMENTS
+
+### 1. Study Planner Interface
+
+Implement:
+
+- Study planner page.
+- Input forms based on documented requirements.
+- Schedule generation control.
+- Loading indicators.
+- Validation messages.
+- Generated timetable display.
+- Error handling.
+- Responsive layout.
+
+### 2. Study Planner Logic
+
+Create modular services for:
+
+- Input validation.
+- Study schedule generation.
+- Schedule formatting.
+- Schedule validation.
+- Time-slot management.
+- Conflict detection.
+
+### 3. Gemini Integration
+
+- Reuse the existing Gemini API integration from Stage 8.
+- Generate structured study schedules.
+- Validate AI-generated responses before displaying them.
+- Handle incomplete or invalid AI responses.
+- Avoid generating unsupported academic recommendations.
+
+### 4. Personalization
+
+Use only student information and preferences supported by the project documentation.
+
+Do not add undocumented registration questions or personal information requirements.
+
+### 5. UI Design
+
+Follow the established CampusGenie design system:
+
+Colours:
+- Dark Plum: #32113D
+- Ripe Plum: #702963
+- Luxury Purple: #4B206B
+- Soft Lavender: #F2EAF4
+
+Typography:
+- Playfair Display for headings.
+- Poppins for other text.
+
+### 6. Database Preparation
+
+- Prepare schedule model interfaces.
+- Prepare repository and service layers.
+- Use mock persistence.
+- Do not connect MongoDB in this stage.
+
+### 7. Scope Restrictions
+
+- Do not introduce undocumented planner features.
+- Do not add payment features.
+- Do not introduce unrelated calendar integrations.
+- Do not connect MongoDB or Pinecone.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review study planner documentation.
+3. Review existing Gemini services.
+4. Review student profile and state infrastructure.
+5. Implement modular planner components.
+6. Integrate the existing AI orchestration.
+7. Validate generated schedules.
+8. Preserve existing application functionality.
+
+## TESTING
+
+Test:
+
+- Form validation.
+- Missing inputs.
+- Schedule generation.
+- Invalid AI responses.
+- Time-slot conflicts.
+- Empty schedules.
+- Loading states.
+- Error handling.
+- Responsive layout.
+- Mock persistence.
+
+Perform regression testing of Stages 1–10.
+
+Use ISO/IEC/IEEE 29119, ISO/IEC 25010, and WCAG 2.2 AA as reference targets.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. Planner features implemented.
+2. Planner architecture.
+3. Gemini integration details.
+4. Files created and modified.
+5. Tests performed.
+6. Regression results.
+7. Confirmation that live database integration was not performed.
+
+Stop after Stage 11.

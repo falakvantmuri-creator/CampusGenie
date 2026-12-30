@@ -1,0 +1,121 @@
+# STAGE 8: GEMINI API INTEGRATION AND AI ORCHESTRATION
+
+## CONTEXT
+
+Continue from Stages 1–7.
+
+Read `INDEX.md` first. Review documentation related to Gemini, AI behaviour, backend architecture, and security.
+
+## OBJECTIVE
+
+Integrate Google Gemini through the existing backend architecture and establish modular AI orchestration for CampusGenie.
+
+## REQUIREMENTS
+
+### 1. Gemini Integration
+
+- Use the Gemini integration approach documented in the project.
+- Configure Gemini on the backend.
+- Store API credentials in environment variables.
+- Never expose API keys in frontend code.
+- Use centralized Gemini configuration.
+- Implement reusable AI service modules.
+
+### 2. AI Orchestration
+
+Create modular services for:
+
+- Request handling.
+- Prompt construction.
+- Context preparation.
+- Gemini communication.
+- Response processing.
+- Error handling.
+- Response validation.
+
+### 3. Chatbot Integration
+
+- Connect the existing chatbot interface to the backend.
+- Reuse the conversation management infrastructure.
+- Preserve message ordering.
+- Display loading states.
+- Handle API failures gracefully.
+
+### 4. AI Behaviour
+
+- Follow documented CampusGenie behaviour.
+- Keep responses relevant to student queries.
+- Avoid inventing college-specific information.
+- Do not claim that an answer is supported by college documents unless retrieval evidence exists.
+- Keep prompt construction centralized and maintainable.
+
+### 5. Reliability and Security
+
+Implement:
+
+- Input validation.
+- Request size limits where appropriate.
+- Rate limiting where appropriate.
+- Timeout handling.
+- Safe error responses.
+- Server-side secret management.
+
+### 6. Scope Restrictions
+
+- Do not duplicate Gemini integration.
+- Do not introduce undocumented AI models.
+- Do not connect MongoDB or Pinecone.
+- Use mocks for external service tests.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review the existing backend.
+3. Locate current Gemini configuration.
+4. Reuse existing services where possible.
+5. Implement modular AI orchestration.
+6. Connect the chatbot to the backend.
+7. Preserve previous functionality.
+8. Avoid unrelated code changes.
+
+## TESTING
+
+Test:
+
+- Gemini connection.
+- Valid requests.
+- Invalid requests.
+- Empty input.
+- API failures.
+- Timeouts.
+- Rate limiting.
+- Secret management.
+- Response handling.
+- Chatbot integration.
+- Mock-based tests.
+
+Perform regression testing of Stages 1–7.
+
+Use:
+
+- OWASP ASVS.
+- OWASP API Security Top 10.
+- ISO/IEC/IEEE 29119.
+- ISO/IEC 25010.
+
+These are engineering reference targets, not certification claims.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. Gemini integration details.
+2. AI orchestration architecture.
+3. API endpoints.
+4. Files created and modified.
+5. Environment variables required.
+6. Tests performed.
+7. Regression results.
+8. Confirmation that MongoDB and Pinecone were not connected.
+
+Stop after Stage 8.

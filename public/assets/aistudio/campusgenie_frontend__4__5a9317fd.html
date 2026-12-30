@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#32113D">
+<title>CampusGenie — AI Chatbot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#32113D; --plum:#702963; --purple:#4B206B; --lav:#F2EAF4;
+  --white:#fff; --muted:rgba(50,17,61,.62); --line:rgba(75,32,107,.13);
+  --shadow:0 18px 45px rgba(50,17,61,.10); --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lav);color:var(--dark);font-family:'Poppins',sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.topbar{height:76px;background:var(--dark);color:var(--lav);display:flex;align-items:center;justify-content:space-between;padding:0 5.2%;position:sticky;top:0;z-index:20;box-shadow:0 8px 24px rgba(50,17,61,.15)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.4px;font-size:20px}
+.brand-mark{width:39px;height:39px;border-radius:13px;background:var(--plum);display:grid;place-items:center;color:white;font-size:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.brand span:last-child{font-family:'Playfair Display',serif;font-size:23px}
+.navlinks{display:flex;align-items:center;gap:25px;font-size:12px;font-weight:500;color:rgba(242,234,244,.82)}
+.navlinks a{transition:.2s}
+.navlinks a:hover,.navlinks a.active{color:white}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:12px;padding:11px 17px;font-size:12px;font-weight:600;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(50,17,61,.16)}
+.btn-primary{background:var(--plum);color:white}
+.btn-light{background:var(--lav);color:var(--dark)}
+.btn-outline{background:transparent;color:var(--lav);border:1px solid rgba(242,234,244,.4)}
+.icon-btn{border:0;background:rgba(242,234,244,.12);color:var(--lav);width:38px;height:38px;border-radius:12px;font-size:17px}
+.menu-toggle{display:none}
+.hero{padding:72px 5.2% 68px;background:linear-gradient(118deg,var(--dark),var(--purple) 58%,var(--plum));color:var(--lav);position:relative;overflow:hidden;min-height:420px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(242,234,244,.13);border-radius:50%;width:430px;height:430px;right:7%;top:-190px}
+.hero:after{width:300px;height:300px;right:12%;top:-125px}
+.hero-inner{max-width:1250px;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--lav);opacity:.8;font-weight:600}
+h1,h2,h3{margin-top:0}
+.hero h1{font:700 clamp(42px,5vw,64px)/1.08 'Playfair Display',serif;max-width:650px;margin:18px 0}
+.hero p{max-width:560px;color:rgba(242,234,244,.82);font-size:14px;line-height:1.9}
+.hero-cta{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}
+.hero-art{min-height:260px;display:grid;place-items:center}
+.art-card{width:min(100%,370px);height:270px;border:1px solid rgba(242,234,244,.22);background:rgba(242,234,244,.09);backdrop-filter:blur(8px);border-radius:30px;position:relative;display:grid;place-items:center;transform:rotate(2deg)}
+.art-orbit{width:190px;height:190px;border:1px dashed rgba(242,234,244,.5);border-radius:50%;display:grid;place-items:center}
+.art-core{width:112px;height:112px;border-radius:32px;background:var(--lav);color:var(--purple);display:grid;place-items:center;font-size:48px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.float{position:absolute;background:var(--lav);color:var(--dark);padding:11px 14px;border-radius:14px;font-size:11px;font-weight:600;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite}
+.float.one{top:28px;left:5px}.float.two{right:-10px;top:95px;animation-delay:1s}.float.three{bottom:23px;left:35px;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-9px)}}
+main{max-width:1370px;margin:auto;padding:36px 5.2% 70px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:8px 0 20px}
+.section-head h2{font:700 29px 'Playfair Display',serif;color:var(--purple);margin:0 0 5px}
+.section-head p{margin:0;color:var(--muted);font-size:12px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.feature-card,.panel,.stat-card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 25px rgba(50,17,61,.045)}
+.feature-card{padding:21px;min-height:185px;transition:.25s;display:flex;flex-direction:column;align-items:flex-start}
+.feature-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);background:white}
+.feature-icon{width:43px;height:43px;border-radius:14px;background:var(--lav);color:var(--plum);display:grid;place-items:center;font-size:21px;margin-bottom:15px}
+.feature-card h3{font-size:14px;margin:0 0 7px;color:var(--dark)}
+.feature-card p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 0 14px}
+.text-link{margin-top:auto;border:0;background:none;color:var(--plum);font-size:11px;font-weight:700;padding:0}
+.dashboard-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:35px}
+.panel{padding:23px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.panel-title h3{font:700 19px 'Playfair Display',serif;color:var(--purple);margin:0}
+.panel-title small{font-size:10px;color:var(--muted)}
+.welcome-strip{display:flex;align-items:center;justify-content:space-between;gap:15px;background:linear-gradient(110deg,var(--purple),var(--plum));color:var(--lav);border-radius:18px;padding:20px 23px;margin-bottom:18px}
+.welcome-strip h3{font:700 21px 'Playfair Display',serif;margin:0 0 5px}
+.welcome-strip p{font-size:11px;opacity:.82;margin:0}
+.avatar{width:46px;height:46px;border-radius:16px;background:var(--lav);color:var(--purple);display:grid;place-items:center;font-weight:700}
+.task-list{display:grid;gap:11px}
+.task{display:flex;align-items:center;gap:12px;padding:12px;background:var(--lav);border-radius:13px}
+.task-check{width:19px;height:19px;accent-color:var(--plum)}
+.task-info{flex:1}.task-info strong{font-size:11px;display:block}.task-info small{font-size:10px;color:var(--muted)}
+.pill{font-size:9px;font-weight:600;background:rgba(112,41,99,.12);color:var(--plum);padding:6px 9px;border-radius:30px}
+.event-list{display:grid;gap:12px}
+.event{display:flex;gap:12px;align-items:center}
+.date-box{width:47px;min-width:47px;text-align:center;padding:8px 4px;border-radius:12px;background:var(--lav);color:var(--plum)}
+.date-box b{font-size:17px;display:block;line-height:1.1}.date-box small{font-size:8px;font-weight:700}
+.event strong{font-size:11px;display:block}.event small{font-size:10px;color:var(--muted)}
+.content-page{display:none;animation:fade .35s ease}.content-page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.chat-layout{display:grid;grid-template-columns:245px 1fr;min-height:650px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(255,255,255,.75);box-shadow:var(--shadow)}
+.chat-side{background:var(--dark);color:var(--lav);padding:20px 15px}
+.chat-side .brand{margin:0 0 24px 6px}.chat-side .brand span:last-child{font-size:20px}
+.side-new{width:100%;text-align:left;background:var(--plum);color:white;border:0;border-radius:11px;padding:12px;font-size:11px;font-weight:600;margin-bottom:15px}
+.search-box{width:100%;padding:10px 11px;border-radius:10px;border:1px solid rgba(242,234,244,.2);background:rgba(242,234,244,.08);color:var(--lav);font-size:10px;outline:none;margin-bottom:18px}
+.side-label{font-size:9px;letter-spacing:1.3px;text-transform:uppercase;opacity:.55;margin:8px 7px}
+.history-item{padding:10px 9px;border-radius:9px;font-size:10px;opacity:.82;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-item:hover,.history-item.selected{background:rgba(242,234,244,.12);opacity:1}
+.chat-main{display:flex;flex-direction:column;min-width:0}
+.chat-top{padding:17px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.chat-top strong{font-size:12px}.chat-top small{display:block;font-size:9px;color:var(--muted);margin-top:3px}
+.chat-messages{padding:28px;flex:1;min-height:420px;max-height:570px;overflow:auto}
+.chat-welcome{text-align:center;max-width:540px;margin:28px auto}
+.chat-welcome .spark{font-size:32px;color:var(--plum)}
+.chat-welcome h2{font:700 29px 'Playfair Display',serif;color:var(--purple);margin:10px 0}
+.chat-welcome p{font-size:11px;color:var(--muted);line-height:1.8}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:23px}
+.suggestion{background:var(--lav);border:1px solid var(--line);padding:12px;border-radius:12px;text-align:left;font-size:10px;color:var(--dark);transition:.2s}
+.suggestion:hover{border-color:var(--plum);transform:translateY(-2px)}
+.message{display:flex;margin:14px 0;gap:10px;align-items:flex-start}
+.message.user{justify-content:flex-end}
+.bubble{max-width:78%;padding:13px 15px;border-radius:15px;font-size:11px;line-height:1.8;background:var(--lav);white-space:pre-wrap}
+.message.user .bubble{background:var(--purple);color:white;border-bottom-right-radius:4px}
+.message.ai .bubble{border-bottom-left-radius:4px}
+.msg-avatar{width:28px;height:28px;min-width:28px;border-radius:9px;background:var(--plum);color:white;display:grid;place-items:center;font-size:12px}
+.chat-compose{padding:16px 20px 19px;border-top:1px solid var(--line)}
+.compose-tools{display:flex;gap:8px;margin-bottom:9px}
+.tool-btn{border:1px solid var(--line);background:var(--lav);color:var(--purple);border-radius:9px;padding:7px 10px;font-size:10px}
+.compose-row{display:flex;gap:9px;background:var(--lav);border:1px solid var(--line);border-radius:15px;padding:7px}
+.compose-row textarea{flex:1;border:0;outline:0;resize:none;background:transparent;padding:9px 8px;min-height:38px;max-height:100px;font-size:11px;color:var(--dark)}
+.send-btn{width:42px;height:42px;border:0;border-radius:12px;background:var(--plum);color:white;font-size:17px}
+.helper-note{text-align:center;font-size:9px;color:var(--muted);margin:9px 0 0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field label{font-size:10px;font-weight:600;display:block;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:white;padding:11px;color:var(--dark);outline:none;font-size:11px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--plum)}
+.full{grid-column:1/-1}
+.result-box{margin-top:16px;background:var(--lav);padding:16px;border-radius:14px;font-size:11px;line-height:1.8;display:none}
+.doc-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.doc-icon{width:38px;height:38px;background:var(--lav);color:var(--plum);display:grid;place-items:center;border-radius:12px}
+.doc-row div:nth-child(2){flex:1}.doc-row strong{font-size:11px;display:block}.doc-row small{font-size:9px;color:var(--muted)}
+.notice-upload{border:1.5px dashed rgba(112,41,99,.4);background:var(--lav);border-radius:17px;padding:32px;text-align:center}
+.notice-upload .big{font-size:32px}.notice-upload p{font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}
+.stat-card{padding:17px}.stat-card small{font-size:9px;color:var(--muted)}.stat-card b{font:700 24px 'Playfair Display',serif;color:var(--purple);display:block;margin-top:5px}
+footer{background:var(--dark);color:var(--lav);padding:38px 5.2% 22px}
+.footer-inner{max-width:1250px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+footer p,footer a{font-size:10px;line-height:2;color:rgba(242,234,244,.7)}
+footer h4{font-size:11px;margin:0 0 10px}
+.footer-brand p{max-width:270px}
+.copyright{max-width:1250px;margin:25px auto 0;padding-top:16px;border-top:1px solid rgba(242,234,244,.15);font-size:9px;color:rgba(242,234,244,.55)}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(25,7,30,.62);z-index:50;place-items:center;padding:20px}
+.modal-backdrop.open{display:grid}
+.modal{background:var(--lav);width:min(100%,410px);padding:28px;border-radius:22px;box-shadow:var(--shadow);position:relative}
+.modal h2{font:700 26px 'Playfair Display',serif;color:var(--purple);margin:0 0 6px}
+.modal p{font-size:10px;color:var(--muted);margin:0 0 20px}
+.modal .field{margin:12px 0}.modal .btn{width:100%;margin-top:10px}
+.close-modal{position:absolute;right:17px;top:15px;border:0;background:transparent;color:var(--purple);font-size:21px}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--dark);color:var(--lav);padding:13px 18px;border-radius:12px;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:.25s;z-index:80;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+@media(max-width:1000px){.navlinks{gap:13px}.navlinks a{font-size:10px}.feature-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+ .topbar{height:66px;padding:0 5%}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:var(--dark);padding:18px 5%;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.nav-actions .btn{display:none}
+ .hero{padding:55px 6%}.hero-inner{grid-template-columns:1fr}.hero-art{min-height:220px}.art-card{height:220px;width:min(100%,330px)}
+ main{padding:28px 5% 50px}.feature-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid,.two-col{grid-template-columns:1fr}
+ .chat-layout{grid-template-columns:1fr}.chat-side{display:none}.chat-messages{padding:18px;min-height:400px}.chat-top{padding:14px}.chat-compose{padding:12px}.footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:440px){.feature-grid{grid-template-columns:1fr 1fr;gap:9px}.feature-card{padding:14px;min-height:175px}.feature-card h3{font-size:12px}.feature-card p{font-size:10px}.hero h1{font-size:42px}.suggestions{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.footer-inner{grid-template-columns:1fr 1fr}.section-head h2{font-size:25px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" data-page="chat"><span class="brand-mark">✦</span><span>CampusGenie</span></a>
+  <nav class="navlinks" id="navlinks"><a href="#" data-page="chat" class="active">AI Chatbot</a></nav>
+  <div class="nav-actions">
+    <button class="btn btn-outline" data-modal="login">Login</button>
+    <button class="btn btn-primary" data-modal="signup">Sign Up</button>
+    <button class="icon-btn" title="Profile" data-modal="login">♙</button>
+    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section id="chatPage" class="content-page active">
+ <div class="section-head"><div><h2>CampusGenie</h2><p>Your smart campus companion — everything starts here.</p></div><span class="pill">Demo interface</span></div>
+ <div class="chat-layout">
+  <aside class="chat-side">
+   <div class="brand"><span class="brand-mark">✦</span><span>CampusGenie</span></div>
+   <button class="side-new" id="newChat">＋ &nbsp; New chat</button>
+   <input class="search-box" id="chatSearch" placeholder="⌕  Search conversations">
+   <div class="side-label">Recent conversations</div>
+   <div id="historyList">
+    <div class="history-item selected">Understanding machine learning</div>
+    <div class="history-item">DBMS normalization notes</div>
+    <div class="history-item">Exam preparation timetable</div>
+    <div class="history-item">College attendance policy</div>
+   </div>
+   <div class="side-label" style="margin-top:25px">Campus tools</div>
+   <button class="history-item tool-prompt" data-prompt="Create a personalised study plan for my subjects, available study hours and exam date. Ask me for any missing details.">◷ &nbsp; Study planner</button>
+   <button class="history-item tool-prompt" data-prompt="Answer my question using the college documents I attach. Include source names and page citations, and tell me when the documents do not contain the answer.">⌕ &nbsp; College knowledge (RAG)</button>
+   <button class="history-item tool-prompt" data-prompt="Help me find and understand upcoming college events. Ask me for my department or date range if needed.">♧ &nbsp; College events</button>
+   <button class="history-item tool-prompt" data-prompt="I want to scan a college notice. I will attach a PDF or image. Extract the important dates, deadlines, instructions and action items, then summarise them clearly.">▤ &nbsp; Notice scanner</button>
+   <button class="history-item tool-prompt" data-prompt="Please continue this conversation in the language I specify. You can translate explanations and simplify academic content.">文 &nbsp; Multilingual assistant</button>
+  </aside>
+  <div class="chat-main">
+   <div class="chat-top"><div><strong>CampusGenie Assistant</strong><small>✦ &nbsp; Your smart campus companion</small></div><button class="tool-btn" id="clearChat">Clear chat</button></div>
+   <div class="chat-messages" id="messages">
+    <div class="chat-welcome" id="chatWelcome"><div class="spark">✦</div><h2>How can I help you today?</h2><p>One chat for academics, college information, study planning, events and notices. Choose a task or ask anything.</p>
+     <div class="suggestions">
+      <button class="suggestion">Explain a difficult academic topic in simple words</button>
+      <button class="suggestion">Create a personalised study plan for my exams</button>
+      <button class="suggestion">Answer questions from my college documents with citations</button>
+      <button class="suggestion">Summarise a college notice and list its deadlines</button>
+      <button class="suggestion">What college events are coming up?</button>
+      <button class="suggestion">Translate this explanation into my preferred language</button>
+     </div>
+    </div>
+   </div>
+   <div class="chat-compose">
+    <div class="compose-tools"><button class="tool-btn" id="attachBtn">＋ Attach document / notice</button><input type="file" id="chatFile" hidden><button class="tool-btn" id="voiceBtn">🎙 Voice input</button><button class="tool-btn" id="stopBtn">■ Stop</button></div>
+    <div class="compose-row"><textarea id="messageInput" rows="1" placeholder="Message CampusGenie..."></textarea><button class="send-btn" id="sendBtn" aria-label="Send message">↑</button></div>
+    <div class="helper-note">Use this single chat for study plans, college-document Q&A, event queries and notice summaries. File analysis, live college data and grounded citations require backend integration.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<div class="modal-backdrop" id="authModal">
+ <div class="modal">
+  <button class="close-modal" id="closeModal">×</button>
+  <h2 id="modalTitle">Welcome back</h2><p id="modalSubtitle">Sign in to continue to your campus workspace.</p>
+  <form id="authForm">
+   <div class="field" id="nameField" style="display:none"><label>Full name</label><input id="authName" placeholder="Your full name"></div>
+   <div class="field"><label>Email address</label><input type="email" required placeholder="name@college.edu"></div>
+   <div class="field"><label>Password</label><input type="password" required minlength="6" placeholder="Enter your password"></div>
+   <div class="field" id="roleField" style="display:none"><label>Your role</label><select><option>Student</option><option>Faculty</option></select></div>
+   <button class="btn btn-primary" id="authSubmit" type="submit">Login</button>
+  </form>
+  <p style="margin:15px 0 0;text-align:center" id="authSwitch">New to CampusGenie? <a href="#" style="color:var(--plum);font-weight:700" id="switchAuth">Create an account</a></p>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const pageMap={chat:'chatPage'};
+function toast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function showPage(name){
+ if(!pageMap[name]) return;
+ document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(pageMap[name]).classList.add('active');
+ document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',a.dataset.page===name));
+ document.getElementById('navlinks').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-page]'); if(p){e.preventDefault();showPage(p.dataset.page)}
+ const m=e.target.closest('[data-modal]'); if(m){e.preventDefault();openModal(m.dataset.modal)}
+ const s=e.target.closest('[data-scroll]');if(s){document.getElementById(s.dataset.scroll).scrollIntoView({behavior:'smooth'})}
+});
+document.getElementById('menuToggle').onclick=()=>document.getElementById('navlinks').classList.toggle('open');
+const modal=document.getElementById('authModal');
+function openModal(type){modal.classList.add('open');setAuthMode(type)}
+function closeModal(){modal.classList.remove('open')}
+document.getElementById('closeModal').onclick=closeModal;
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+function setAuthMode(type){
+ const signup=type==='signup';document.getElementById('modalTitle').textContent=signup?'Create your account':'Welcome back';
+ document.getElementById('modalSubtitle').textContent=signup?'Join CampusGenie and make campus life simpler.':'Sign in to continue to your campus workspace.';
+ document.getElementById('nameField').style.display=signup?'block':'none';document.getElementById('roleField').style.display=signup?'block':'none';
+ document.getElementById('authName').required=signup;document.getElementById('authSubmit').textContent=signup?'Create account':'Login';
+ document.getElementById('authSwitch').innerHTML=signup?'Already have an account? <a href="#" style="color:var(--plum);font-weight:700" id="switchAuth">Login</a>':'New to CampusGenie? <a href="#" style="color:var(--plum);font-weight:700" id="switchAuth">Create an account</a>';
+ document.getElementById('switchAuth').onclick=e=>{e.preventDefault();setAuthMode(signup?'login':'signup')};
+}
+document.getElementById('authForm').onsubmit=e=>{e.preventDefault();toast('Demo only — connect your authentication backend to sign in.');closeModal()};
+
+const messages=document.getElementById('messages');
+function addMessage(text,who){
+ const welcome=document.getElementById('chatWelcome');if(welcome)welcome.remove();
+ const row=document.createElement('div');row.className='message '+(who==='user'?'user':'ai');
+ if(who!=='user'){const av=document.createElement('div');av.className='msg-avatar';av.textContent='✦';row.appendChild(av)}
+ const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.appendChild(bubble);messages.appendChild(row);messages.scrollTop=messages.scrollHeight;return row;
+}
+function demoAnswer(q){
+ const s=q.toLowerCase();
+ if(s.includes('object-oriented')||s.includes('oop'))return 'Object-oriented programming (OOP) is a way of writing software by organising code into objects. Each object combines data (properties) and actions (methods). Four common principles are encapsulation, inheritance, polymorphism and abstraction. Think of a Student object: it can store a name and roll number, and have actions such as attendClass().';
+ if(s.includes('dbms')||s.includes('database'))return 'A DBMS (Database Management System) is software used to store, organise and retrieve data. Key topics to revise include data models, keys, relationships, SQL, normalisation, transactions and ACID properties. Start with relational concepts, then practise SQL queries.';
+ if(s.includes('plan')||s.includes('exam'))return 'Here is a simple 7-day approach: Day 1 — list topics and identify weak areas; Days 2–4 — revise two topics daily and make concise notes; Day 5 — solve practice questions; Day 6 — attempt a timed mock test; Day 7 — review mistakes and revise key formulas. Add short breaks and adjust the workload to your syllabus.';
+ return 'That is a good question. I can help break it into smaller steps, explain key concepts and suggest a way to practise. For a reliable answer based on your college material, connect CampusGenie to your knowledge retrieval system so responses can include document citations. What part would you like to explore first?';
+}
+function sendMessage(text){
+ const q=(text||document.getElementById('messageInput').value).trim();if(!q)return;
+ addMessage(q,'user');document.getElementById('messageInput').value='';
+ const typing=addMessage('CampusGenie is thinking…','ai');
+ setTimeout(()=>{typing.querySelector('.bubble').textContent=demoAnswer(q);messages.scrollTop=messages.scrollHeight},750);
+}
+document.getElementById('sendBtn').onclick=()=>sendMessage();
+document.getElementById('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
+document.querySelectorAll('.suggestion').forEach(b=>b.onclick=()=>sendMessage(b.textContent));
+document.querySelectorAll('.tool-prompt').forEach(b=>b.onclick=()=>sendMessage(b.dataset.prompt));
+document.getElementById('newChat').onclick=()=>{messages.innerHTML='<div class="chat-welcome" id="chatWelcome"><div class="spark">✦</div><h2>How can I help you today?</h2><p>Ask me about your subjects, assignments, college resources or study routine.</p><div class="suggestions"><button class="suggestion">Explain a difficult topic</button><button class="suggestion">Create a study timetable</button></div></div>';document.querySelectorAll('.suggestion').forEach(b=>b.onclick=()=>sendMessage(b.textContent));
+document.querySelectorAll('.tool-prompt').forEach(b=>b.onclick=()=>sendMessage(b.dataset.prompt));toast('New demo conversation started')};
+document.getElementById('clearChat').onclick=()=>{messages.innerHTML='';toast('Chat cleared')};
+document.getElementById('chatSearch').oninput=e=>document.querySelectorAll('#historyList .history-item').forEach(i=>i.style.display=i.textContent.toLowerCase().includes(e.target.value.toLowerCase())?'block':'none');
+document.querySelectorAll('#historyList .history-item').forEach(i=>i.onclick=()=>{document.querySelectorAll('#historyList .history-item').forEach(x=>x.classList.remove('selected'));i.classList.add('selected');toast('Conversation history is sample data')});
+document.getElementById('attachBtn').onclick=()=>document.getElementById('chatFile').click();
+document.getElementById('chatFile').onchange=e=>{if(e.target.files[0])toast('Selected: '+e.target.files[0].name+' — connect file processing to upload it')};
+document.getElementById('stopBtn').onclick=()=>toast('No live generation is running in this demo');
+document.getElementById('voiceBtn').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast('Voice input is not supported in this browser.');return}
+ const rec=new SR();rec.lang='en-IN';rec.onresult=e=>{document.getElementById('messageInput').value=e.results[0][0].transcript};rec.onerror=()=>toast('Could not capture voice input.');rec.start();toast('Listening… speak now');
+};
+</script>
+</body>
+</html>

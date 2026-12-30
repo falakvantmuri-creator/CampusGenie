@@ -1,0 +1,122 @@
+# STAGE 9: COLLEGE KNOWLEDGE ASSISTANT AND RAG INFRASTRUCTURE
+
+## CONTEXT
+
+Continue from Stages 1–8.
+
+Read `INDEX.md` first. Use it to locate documentation related to college knowledge, document-based question answering, RAG, Gemini, and retrieval requirements.
+
+## OBJECTIVE
+
+Build the modular Retrieval-Augmented Generation (RAG) infrastructure that allows CampusGenie to answer student questions using relevant college documents.
+
+## REQUIREMENTS
+
+### 1. RAG Architecture
+
+Create separate modules for:
+
+- User query handling.
+- Query processing.
+- Document retrieval.
+- Context preparation.
+- Prompt construction.
+- Gemini response generation.
+- Source attribution.
+- Response validation.
+
+### 2. Retrieval Infrastructure
+
+- Define document and chunk interfaces.
+- Define retrieval service interfaces.
+- Prepare mock or in-memory retrieval.
+- Support document metadata.
+- Support source references.
+- Keep retrieval independent of the database provider.
+
+### 3. Grounded Responses
+
+- Use retrieved context when answering document-based questions.
+- Do not fabricate college-specific information.
+- Clearly communicate when relevant information is unavailable.
+- Preserve source attribution.
+- Avoid presenting unsupported statements as verified facts.
+
+### 4. Gemini Integration
+
+- Reuse Stage 8 Gemini services.
+- Pass retrieved context to the existing AI orchestration.
+- Keep RAG prompt construction modular.
+- Validate generated responses.
+
+### 5. Chatbot Integration
+
+- Integrate RAG into the existing chatbot workflow.
+- Preserve conversation management.
+- Maintain loading and error states.
+- Return sources where available.
+
+### 6. Database Preparation
+
+- Prepare repository interfaces.
+- Prepare retrieval adapters.
+- Use mock or in-memory data.
+- Keep the architecture compatible with future Pinecone integration.
+
+### 7. Scope Restrictions
+
+- Do not connect live Pinecone.
+- Do not connect MongoDB.
+- Do not implement the document ingestion pipeline in this stage.
+- Do not invent college documents or document contents.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review all relevant documentation.
+3. Review existing Gemini and chatbot implementations.
+4. Design modular RAG services.
+5. Implement mock retrieval.
+6. Integrate retrieval with Gemini.
+7. Connect RAG responses to the chatbot.
+8. Preserve existing functionality.
+
+## TESTING
+
+Test:
+
+- Query processing.
+- Retrieval using mock data.
+- Relevant document retrieval.
+- No-result retrieval.
+- Context construction.
+- Gemini integration.
+- Source attribution.
+- Unsupported questions.
+- Error handling.
+- Chatbot regression.
+
+Perform regression testing of Stages 1–8.
+
+Use:
+
+- ISO/IEC/IEEE 29119.
+- ISO/IEC 25010.
+- OWASP ASVS.
+- OWASP API Security Top 10.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. RAG architecture.
+2. Retrieval modules.
+3. Document interfaces.
+4. Gemini integration.
+5. Source attribution implementation.
+6. Files created and modified.
+7. Tests performed.
+8. Regression results.
+9. Confirmation that live MongoDB and Pinecone integration was not performed.
+
+Stop after Stage 9.

@@ -1,0 +1,122 @@
+# STAGE 14: STUDENT PROFILE AND PREFERENCES
+
+## CONTEXT
+
+Continue the CampusGenie project from Stages 1–13.
+
+Read `INDEX.md` first. Review documentation related to student profiles, preferences, authentication, and personalization.
+
+## OBJECTIVE
+
+Implement the documented student profile and preference management functionality.
+
+## REQUIREMENTS
+
+### 1. Student Profile Interface
+
+Implement documented profile features:
+
+- Student profile display.
+- Profile editing.
+- Preference management.
+- Form validation.
+- Loading indicators.
+- Error handling.
+- Responsive layout.
+
+### 2. Student Profile Architecture
+
+Create modular components and services for:
+
+- Student profile models.
+- Profile retrieval.
+- Profile updates.
+- Preference management.
+- Input validation.
+- Error handling.
+
+### 3. Student Role
+
+- Support only the documented Student role.
+- Do not introduce faculty or administrator profiles.
+- Do not add undocumented student data fields.
+- Do not introduce college, course, department, semester, or academic-year fields unless required by the documentation.
+
+### 4. Personalization
+
+- Reuse documented student preferences.
+- Integrate with the study planner where appropriate.
+- Integrate with multilingual preferences where appropriate.
+- Do not expose private student information unnecessarily.
+
+### 5. Database Preparation
+
+- Prepare profile repository interfaces.
+- Prepare preference repository interfaces.
+- Use mock data and mock persistence.
+- Keep the architecture ready for MongoDB integration.
+- Do not connect MongoDB in this stage.
+
+### 6. Security
+
+- Protect student-specific information.
+- Validate all inputs.
+- Enforce authorization at the backend boundary.
+- Avoid exposing sensitive information in logs.
+- Do not trust frontend-only access restrictions.
+
+### 7. Scope Restrictions
+
+- Do not invent profile fields.
+- Do not introduce additional user roles.
+- Do not connect MongoDB or Pinecone.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review profile documentation.
+3. Review existing authentication architecture.
+4. Implement modular profile services.
+5. Implement documented preferences.
+6. Integrate with existing application modules.
+7. Preserve existing functionality.
+
+## TESTING
+
+Test:
+
+- Profile display.
+- Profile updates.
+- Input validation.
+- Invalid data.
+- Missing data.
+- Preference updates.
+- Student-specific access.
+- Authorization.
+- Error handling.
+- Responsive UI.
+
+Perform regression testing of Stages 1–13.
+
+Use:
+
+- ISO/IEC/IEEE 29119.
+- ISO/IEC 25010.
+- OWASP ASVS.
+- OWASP API Security Top 10.
+- WCAG 2.2 AA.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. Profile features implemented.
+2. Preference features implemented.
+3. Architecture.
+4. Files created and modified.
+5. Security measures.
+6. Tests performed.
+7. Regression results.
+8. Confirmation that live database integration was not performed.
+
+Stop after Stage 14.

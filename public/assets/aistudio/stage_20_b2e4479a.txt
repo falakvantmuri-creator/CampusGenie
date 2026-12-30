@@ -1,0 +1,245 @@
+# STAGE 20: FINAL SYSTEM TESTING, SECURITY AUDIT AND DEPLOYMENT
+
+## CONTEXT
+
+Continue the CampusGenie project from Stages 1–19.
+
+Read `INDEX.md` first. Review all project documentation, architecture, requirements, implementation, testing records, and deployment requirements.
+
+## OBJECTIVE
+
+Perform complete application testing, security review, performance assessment, bug fixing, and deployment preparation for CampusGenie.
+
+## REQUIREMENTS
+
+### 1. Complete Application Audit
+
+Review all implemented modules:
+
+- Project architecture.
+- Student authentication.
+- Dashboard.
+- Navigation.
+- AI chatbot.
+- Gemini integration.
+- RAG infrastructure.
+- Document processing.
+- Study planner.
+- Events assistant.
+- Multilingual assistant.
+- Student profile.
+- Conversation history.
+- Voice assistant.
+- Notice scanner and OCR.
+- MongoDB Atlas.
+- Pinecone.
+
+Identify incomplete functionality and inconsistencies.
+
+### 2. Functional Testing
+
+Test all documented application workflows.
+
+Verify:
+
+- Student registration.
+- Student login.
+- Logout.
+- Protected routes.
+- Chatbot interactions.
+- Gemini responses.
+- Document-based question answering.
+- Source attribution.
+- Study timetable generation.
+- College event information.
+- Multilingual interactions.
+- Student profile updates.
+- Conversation history.
+- Voice functionality.
+- Notice scanning.
+- OCR extraction.
+- MongoDB persistence.
+- Pinecone retrieval.
+
+### 3. Integration Testing
+
+Verify communication between:
+
+- Frontend and backend.
+- Backend and Gemini.
+- Backend and MongoDB.
+- Backend and Pinecone.
+- Document processing and retrieval.
+- RAG and Gemini.
+- Authentication and protected services.
+- Conversation management and persistence.
+
+### 4. Security Audit
+
+Review:
+
+- Authentication.
+- Authorization.
+- Password handling.
+- Session management.
+- API security.
+- Input validation.
+- File upload validation.
+- Database permissions.
+- API key protection.
+- Environment configuration.
+- Student data isolation.
+- Error handling.
+- Dependency vulnerabilities.
+
+Use OWASP ASVS and OWASP API Security Top 10 as reference targets.
+
+### 5. Performance Testing
+
+Assess:
+
+- Application startup.
+- Page loading.
+- API response times.
+- Chatbot response handling.
+- Database query performance.
+- Vector retrieval performance.
+- Document processing performance.
+- Memory usage.
+- Resource cleanup.
+
+Identify and resolve avoidable performance problems.
+
+### 6. Accessibility and Responsive Testing
+
+Verify:
+
+- Keyboard navigation.
+- Accessible labels.
+- Form accessibility.
+- Contrast.
+- Screen reader compatibility.
+- Mobile responsiveness.
+- Tablet responsiveness.
+- Desktop responsiveness.
+
+Use WCAG 2.2 AA as a reference target.
+
+### 7. Code Quality
+
+Review:
+
+- Duplicate code.
+- Unused files.
+- Unused dependencies.
+- Inconsistent naming.
+- Unnecessary complexity.
+- Error handling.
+- Logging.
+- Environment configuration.
+- Modular architecture.
+- Separation of concerns.
+
+Do not perform unnecessary large-scale rewrites.
+
+### 8. Deployment Preparation
+
+Follow the documented hosting strategy.
+
+Where supported by project documentation, prepare:
+
+- Frontend deployment.
+- Backend deployment.
+- Production environment variables.
+- MongoDB Atlas production configuration.
+- Pinecone production configuration.
+- Gemini production configuration.
+- CORS configuration.
+- Build configuration.
+- Health checks.
+- Deployment instructions.
+
+Do not expose production secrets.
+
+Do not claim deployment is successful unless it has actually been completed and verified.
+
+### 9. Documentation
+
+Prepare or update:
+
+- Project README.
+- Installation instructions.
+- Environment variable documentation.
+- Architecture overview.
+- API documentation.
+- Database documentation.
+- Deployment instructions.
+- Testing instructions.
+- Known limitations.
+
+### 10. Final Scope Verification
+
+Verify that:
+
+- All implemented features match project documentation.
+- No undocumented features have been introduced.
+- Student remains the intended interactive user role.
+- Existing design system is preserved.
+- MongoDB and Pinecone integrations are correctly configured.
+- All previous functionality remains operational.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review all project documentation.
+3. Audit the complete codebase.
+4. Execute the full test suite.
+5. Perform integration testing.
+6. Perform security testing.
+7. Perform performance testing.
+8. Perform accessibility testing.
+9. Fix verified issues.
+10. Run regression tests again.
+11. Prepare deployment.
+12. Update project documentation.
+
+Do not hide failing tests or known defects.
+
+Do not mark incomplete features as complete.
+
+## STANDARDS AND QUALITY REFERENCES
+
+Use:
+
+- ISO/IEC/IEEE 29119 – Software Testing.
+- ISO/IEC 25010 – Software Product Quality.
+- OWASP ASVS – Application Security.
+- OWASP API Security Top 10.
+- WCAG 2.2 AA – Accessibility.
+- ISTQB testing principles.
+
+These are engineering reference targets, not claims of certification or compliance.
+
+## FINAL COMPLETION REPORT
+
+Provide:
+
+1. Complete project summary.
+2. Implemented features.
+3. Final architecture.
+4. Frontend and backend structure.
+5. Gemini integration status.
+6. MongoDB integration status.
+7. Pinecone integration status.
+8. Security audit results.
+9. Functional testing results.
+10. Integration testing results.
+11. Performance testing results.
+12. Accessibility testing results.
+13. Regression testing results.
+14. Deployment status.
+15. Known limitations.
+16. Remaining issues.
+17. Final recommendations.
+
+Stop after Stage 20.

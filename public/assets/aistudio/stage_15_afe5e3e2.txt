@@ -1,0 +1,141 @@
+# STAGE 15: CONVERSATION HISTORY AND COMPLETE APPLICATION INTEGRATION
+
+## CONTEXT
+
+Continue the CampusGenie project from Stages 1–14.
+
+Read `INDEX.md` first. Review documentation related to conversations, chatbot history, student authentication, and overall application integration.
+
+## OBJECTIVE
+
+Implement conversation history and integrate all previously developed modules into one consistent CampusGenie application.
+
+## REQUIREMENTS
+
+### 1. Conversation History
+
+Implement:
+
+- Conversation listing.
+- Conversation selection.
+- Message history display.
+- Conversation identifiers.
+- Conversation timestamps where documented.
+- Loading states.
+- Empty states.
+- Error handling.
+
+### 2. Conversation Management
+
+Create reusable services for:
+
+- Conversation retrieval.
+- Conversation creation.
+- Message retrieval.
+- Conversation updates.
+- Conversation state management.
+
+### 3. Student-Specific Isolation
+
+- Associate conversations with the authenticated student.
+- Prevent one student from accessing another student's conversations.
+- Enforce authorization on the backend.
+- Never rely only on frontend filtering for access control.
+
+### 4. Application Integration
+
+Integrate and verify the following modules:
+
+- Authentication.
+- Dashboard.
+- Navigation.
+- AI chatbot.
+- Gemini integration.
+- RAG infrastructure.
+- Document processing pipeline.
+- Study planner.
+- Events assistant.
+- Multilingual assistant.
+- Student profile.
+- Preferences.
+- Conversation management.
+
+### 5. UI Consistency
+
+- Maintain the existing CampusGenie design system.
+- Preserve responsive layouts.
+- Reuse existing components.
+- Maintain consistent loading and error states.
+- Avoid duplicate UI elements.
+
+### 6. Database Preparation
+
+- Use mock repositories and mock persistence.
+- Prepare conversation repository interfaces.
+- Prepare message repository interfaces.
+- Maintain compatibility with future MongoDB persistence.
+- Do not connect MongoDB in this stage.
+- Do not connect Pinecone in this stage.
+
+### 7. Scope Restrictions
+
+- Do not introduce undocumented features.
+- Do not change existing feature behaviour unnecessarily.
+- Do not introduce new user roles.
+- Do not connect live databases.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review all relevant documentation.
+3. Audit Stages 1–14 implementations.
+4. Identify integration gaps.
+5. Implement conversation history.
+6. Integrate existing modules.
+7. Resolve duplicate services and inconsistent interfaces where necessary.
+8. Preserve existing functionality.
+
+## TESTING
+
+Test:
+
+- Conversation creation.
+- Conversation listing.
+- Conversation selection.
+- Message history.
+- Student-specific isolation.
+- Authentication integration.
+- Chatbot integration.
+- RAG integration.
+- Study planner integration.
+- Events integration.
+- Multilingual integration.
+- Profile integration.
+- Navigation.
+- Error handling.
+- Responsive behaviour.
+
+Perform comprehensive regression testing of Stages 1–14.
+
+Use:
+
+- ISO/IEC/IEEE 29119.
+- ISO/IEC 25010.
+- OWASP ASVS.
+- OWASP API Security Top 10.
+- WCAG 2.2 AA.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. Conversation history implementation.
+2. Integrated modules.
+3. Integration architecture.
+4. Files created and modified.
+5. Testing results.
+6. Regression results.
+7. Known limitations.
+8. Confirmation that MongoDB and Pinecone are not connected.
+
+Stop after Stage 15.

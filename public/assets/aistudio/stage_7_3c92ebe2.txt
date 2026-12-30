@@ -1,0 +1,111 @@
+# STAGE 7: AI CAMPUS CHATBOT INTERFACE AND CONVERSATION MANAGEMENT
+
+## CONTEXT
+
+Continue from Stages 1–6.
+
+Read `INDEX.md` first and review all relevant chatbot and UI documentation.
+
+## OBJECTIVE
+
+Implement the student-facing AI CampusGenie chatbot interface and its conversation management infrastructure.
+
+## REQUIREMENTS
+
+### 1. Chatbot Interface
+
+Implement:
+
+- Chat message display.
+- User message composer.
+- Send button.
+- Message timestamps where documented.
+- Loading indicators.
+- Empty conversation state.
+- Error messages.
+- Responsive chat layout.
+- Scroll behaviour.
+- Clear conversation controls where documented.
+
+### 2. Conversation Management
+
+Create modular functionality for:
+
+- Conversation state.
+- Message state.
+- User and assistant message types.
+- Message ordering.
+- Conversation identifiers.
+- Loading and error states.
+- Conversation lifecycle.
+
+### 3. UI Design
+
+Follow the established CampusGenie design system:
+
+- Dark Plum: #32113D
+- Ripe Plum: #702963
+- Luxury Purple: #4B206B
+- Soft Lavender: #F2EAF4
+
+Typography:
+
+- Playfair Display for headings.
+- Poppins for other text.
+
+### 4. AI Integration Boundary
+
+- Prepare a clean interface for backend AI communication.
+- Reuse existing API infrastructure.
+- Do not implement a duplicate AI engine.
+- Do not expose Gemini API keys.
+- Use mock responses where backend integration is not ready.
+
+### 5. Scope Restrictions
+
+- Do not invent chatbot features.
+- Do not add unsupported file uploads.
+- Do not introduce voice functionality in this stage.
+- Do not connect MongoDB or Pinecone.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review existing chatbot requirements.
+3. Review existing UI and architecture.
+4. Build reusable chat components.
+5. Separate conversation logic from UI.
+6. Prepare a clean API integration boundary.
+7. Preserve existing functionality.
+
+## TESTING
+
+Test:
+
+- Message submission.
+- Message rendering.
+- Empty messages.
+- Multiple messages.
+- Loading states.
+- Error states.
+- Conversation switching where supported.
+- Responsive chat interface.
+- Keyboard interaction.
+- Accessibility.
+
+Perform regression testing of Stages 1–6.
+
+Use ISO/IEC/IEEE 29119, ISO/IEC 25010, and WCAG 2.2 AA as reference targets.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. Chatbot components.
+2. Conversation architecture.
+3. API integration boundary.
+4. Files created and modified.
+5. Tests performed.
+6. Regression results.
+
+Stop after Stage 7.

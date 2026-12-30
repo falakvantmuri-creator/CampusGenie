@@ -1,0 +1,171 @@
+# STAGE 18: MONGODB ATLAS INTEGRATION AND PERSISTENCE
+
+## CONTEXT
+
+Continue the CampusGenie project from Stages 1–17.
+
+Read `INDEX.md` first. Review all documentation related to database architecture, data models, persistence, authentication, student profiles, conversations, study schedules, events, and document metadata.
+
+## OBJECTIVE
+
+Integrate MongoDB Atlas into the existing database-ready architecture and implement persistent data storage for documented CampusGenie functionality.
+
+## REQUIREMENTS
+
+### 1. Database Configuration
+
+Implement:
+
+- MongoDB Atlas connection.
+- Environment-based configuration.
+- Centralized database connection management.
+- Connection error handling.
+- Graceful shutdown.
+- Database health checks.
+
+Never expose database credentials in frontend code or source control.
+
+### 2. Database Architecture
+
+Create modular layers for:
+
+- Database configuration.
+- Models or schemas.
+- Repositories.
+- Services.
+- Controllers.
+- Validation.
+- Error handling.
+
+Follow existing backend architecture.
+
+### 3. Data Persistence
+
+Implement persistence for documented entities, such as:
+
+- Student accounts.
+- Student profiles.
+- Student preferences.
+- Conversations.
+- Chat messages.
+- Study schedules.
+- College events, where persistence is required.
+- Document metadata.
+- Notice metadata, where required.
+
+Use only entities and fields supported by project documentation.
+
+### 4. Authentication Integration
+
+- Integrate existing authentication with MongoDB.
+- Use secure password hashing.
+- Enforce student-specific access.
+- Validate authentication requests.
+- Prevent unauthorized access to student records.
+- Never store plaintext passwords.
+
+### 5. Conversation Persistence
+
+- Store conversations.
+- Store associated messages.
+- Retrieve student-specific conversation history.
+- Maintain message ordering.
+- Prevent cross-student data access.
+
+### 6. Existing Service Integration
+
+Replace appropriate mock repositories with MongoDB implementations.
+
+Preserve service interfaces wherever possible.
+
+Do not duplicate business logic.
+
+### 7. Data Validation
+
+Implement:
+
+- Schema validation.
+- Required field validation.
+- Unique constraints where necessary.
+- Referential consistency where applicable.
+- Safe update operations.
+- Appropriate indexes.
+
+### 8. Security
+
+Follow:
+
+- Least privilege.
+- Secure connection configuration.
+- Input validation.
+- Access control.
+- Safe error handling.
+- Secret management.
+- Protection against unauthorized data access.
+
+### 9. Scope Restrictions
+
+- Do not connect Pinecone in this stage.
+- Do not rewrite the complete application.
+- Do not remove working features.
+- Do not introduce undocumented data fields.
+- Do not store unnecessary sensitive information.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review database documentation.
+3. Audit all existing repositories and interfaces.
+4. Review existing mock data.
+5. Design database schemas.
+6. Configure MongoDB Atlas.
+7. Implement repositories.
+8. Integrate persistence with existing services.
+9. Migrate only the required mock persistence.
+10. Preserve existing functionality.
+
+## TESTING
+
+Test:
+
+- Database connection.
+- Connection failure.
+- Database health checks.
+- Student registration.
+- Student authentication.
+- Profile persistence.
+- Preference persistence.
+- Conversation persistence.
+- Message retrieval.
+- Study schedule persistence.
+- Data validation.
+- Authorization.
+- Student data isolation.
+- Database error handling.
+- Application restart and data persistence.
+
+Perform regression testing of Stages 1–17.
+
+Use:
+- ISO/IEC/IEEE 29119.
+- ISO/IEC 25010.
+- OWASP ASVS.
+- OWASP API Security Top 10.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. MongoDB architecture.
+2. Database configuration.
+3. Collections and schemas.
+4. Repository implementations.
+5. API changes.
+6. Environment variables required.
+7. Files created and modified.
+8. Tests performed.
+9. Regression results.
+10. Security review.
+11. Confirmation that Pinecone has not yet been connected.
+
+Stop after Stage 18.

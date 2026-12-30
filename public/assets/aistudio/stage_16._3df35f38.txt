@@ -1,0 +1,155 @@
+# STAGE 16: VOICE ASSISTANT INFRASTRUCTURE AND VOICE INTERACTION
+
+## CONTEXT
+
+Continue the CampusGenie project from Stages 1–15.
+
+Read `INDEX.md` first. Use it to locate and review documentation related to voice interaction, supported languages, privacy, and future enhancements.
+
+## OBJECTIVE
+
+Implement modular voice interaction functionality that allows students to interact with the existing CampusGenie chatbot using voice, where supported by the project documentation.
+
+## REQUIREMENTS
+
+### 1. Modular Architecture
+
+Create separate reusable modules for:
+
+- Voice input.
+- Speech recognition.
+- Speech synthesis.
+- Voice controls.
+- Chatbot integration.
+- Voice error handling.
+
+Follow the existing architecture.
+
+### 2. Voice Input
+
+Implement documented speech-to-text functionality.
+
+Include:
+
+- Microphone activation.
+- Microphone permission handling.
+- Recording state.
+- Processing state.
+- Recognition failure handling.
+- Silence handling.
+- Stop and cancel controls.
+
+Request microphone permission only after explicit user interaction.
+
+### 3. Voice Output
+
+Implement documented text-to-speech functionality.
+
+Include:
+
+- Speech playback.
+- Stop playback.
+- Playback status.
+- Error handling.
+
+Ensure spoken responses match actual chatbot responses.
+
+### 4. Chatbot Integration
+
+- Reuse existing Gemini integration.
+- Reuse existing conversation management.
+- Integrate voice input into the existing chatbot flow.
+- Preserve typed chat functionality.
+- Display recognized text where practical.
+- Preserve RAG source attribution.
+- Do not create a separate AI engine.
+
+### 5. Privacy and Security
+
+- Do not store raw audio unless documented.
+- Do not expose API keys.
+- Do not claim unverified privacy guarantees.
+- Release microphone resources when recording stops.
+- Clean up voice resources on component unmount.
+
+### 6. UI Design
+
+Follow the existing four-colour design system:
+
+- Dark Plum: #32113D
+- Ripe Plum: #702963
+- Luxury Purple: #4B206B
+- Soft Lavender: #F2EAF4
+
+Typography:
+- Playfair Display for headings.
+- Poppins for all other text.
+
+Implement responsive, accessible voice controls.
+
+### 7. Scope Restrictions
+
+Do not introduce undocumented:
+
+- Always-on listening.
+- Wake-word detection.
+- Voice biometrics.
+- Voice authentication.
+- Continuous background recording.
+- External paid voice services.
+
+Do not implement OCR in this stage.
+
+Do not connect MongoDB or Pinecone.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review voice-related documentation.
+3. Review existing chatbot and Gemini architecture.
+4. Implement modular voice services.
+5. Integrate with the existing chatbot.
+6. Preserve typed chat.
+7. Maintain existing functionality.
+
+## TESTING
+
+Test:
+
+- Microphone permissions.
+- Permission denial.
+- Unsupported browser.
+- Speech recognition.
+- Empty speech.
+- Recognition failure.
+- Speech synthesis.
+- Stop and cancel.
+- Chatbot integration.
+- Typed chat regression.
+- Resource cleanup.
+- Accessibility.
+- Responsive behaviour.
+
+Perform regression testing of Stages 1–15.
+
+Use:
+- ISO/IEC/IEEE 29119.
+- ISO/IEC 25010.
+- WCAG 2.2 AA.
+- OWASP ASVS.
+- OWASP API Security Top 10.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. Voice features implemented.
+2. Supported capabilities.
+3. Files created and modified.
+4. Architecture.
+5. Tests performed.
+6. Regression results.
+7. Known limitations.
+8. Confirmation that live database integration was not performed.
+
+Stop after Stage 16.

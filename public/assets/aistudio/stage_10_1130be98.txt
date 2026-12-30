@@ -1,0 +1,142 @@
+# STAGE 10: DOCUMENT PROCESSING AND RETRIEVAL PIPELINE
+
+## CONTEXT
+
+Continue from Stages 1–9.
+
+Read `INDEX.md` first and identify all documentation related to college document processing, file formats, content extraction, metadata, chunking, and retrieval.
+
+## OBJECTIVE
+
+Implement a modular document processing pipeline that prepares college documents for the RAG infrastructure developed in Stage 9.
+
+## REQUIREMENTS
+
+### 1. Document Input
+
+Support only the file formats and document sources specified in project documentation.
+
+Implement:
+
+- File validation.
+- File type checking.
+- File size validation.
+- Safe file handling.
+- Clear validation errors.
+
+### 2. Content Extraction
+
+Create reusable modules for:
+
+- Document reading.
+- Text extraction.
+- Content normalization.
+- Extraction error handling.
+
+Do not claim support for formats that have not been implemented and tested.
+
+### 3. Document Chunking
+
+Implement:
+
+- Configurable chunking.
+- Appropriate chunk overlap.
+- Chunk identifiers.
+- Document identifiers.
+- Metadata association.
+- Source information preservation.
+
+Keep chunking logic independent of database technology.
+
+### 4. Metadata
+
+Prepare structured metadata based on documented requirements.
+
+Where applicable, support:
+
+- Document title.
+- Source filename.
+- Document identifier.
+- Page information.
+- Content type.
+- Relevant document metadata.
+
+Do not invent mandatory metadata fields.
+
+### 5. Retrieval Compatibility
+
+- Connect processed chunks to Stage 9 retrieval interfaces.
+- Implement mock storage or in-memory storage.
+- Preserve source references.
+- Ensure processed content can be retrieved by the RAG system.
+
+### 6. Security
+
+- Validate uploaded files.
+- Prevent unsafe file handling.
+- Do not trust file extensions alone.
+- Apply appropriate file size limits.
+- Avoid exposing internal file paths.
+- Avoid storing unnecessary sensitive content.
+
+### 7. Scope Restrictions
+
+- Do not connect MongoDB.
+- Do not connect Pinecone.
+- Do not implement OCR in this stage.
+- Do not implement notice scanning.
+- Do not invent college documents.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review document processing requirements.
+3. Review the Stage 9 RAG architecture.
+4. Implement modular extraction services.
+5. Implement normalization.
+6. Implement chunking and metadata.
+7. Connect to mock retrieval infrastructure.
+8. Preserve previous functionality.
+
+## TESTING
+
+Test:
+
+- Supported file formats.
+- Unsupported file formats.
+- Invalid files.
+- Empty documents.
+- Large documents.
+- Text extraction.
+- Normalization.
+- Chunk boundaries.
+- Chunk overlap.
+- Metadata preservation.
+- Retrieval compatibility.
+- File validation.
+- Error handling.
+
+Perform regression testing of Stages 1–9.
+
+Use:
+
+- ISO/IEC/IEEE 29119.
+- ISO/IEC 25010.
+- OWASP ASVS.
+- OWASP API Security Top 10.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. Supported document formats.
+2. Extraction implementation.
+3. Chunking implementation.
+4. Metadata structure.
+5. Retrieval integration.
+6. Files created and modified.
+7. Tests performed.
+8. Regression results.
+9. Confirmation that live database connections were not added.
+
+Stop after Stage 10.

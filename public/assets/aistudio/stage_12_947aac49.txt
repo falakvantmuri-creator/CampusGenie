@@ -1,0 +1,125 @@
+# STAGE 12: COLLEGE EVENTS ASSISTANT
+
+## CONTEXT
+
+Continue the CampusGenie project from Stages 1–11.
+
+Read `INDEX.md` first. Review all documentation related to college events and campus information.
+
+## OBJECTIVE
+
+Implement a student-facing College Events Assistant that allows students to access and understand documented college event information.
+
+## REQUIREMENTS
+
+### 1. Events Interface
+
+Implement:
+
+- Events page.
+- Event listing.
+- Event details.
+- Event date and time display where available.
+- Event location display where available.
+- Event category display where documented.
+- Loading indicators.
+- Empty states.
+- Error handling.
+- Responsive design.
+
+### 2. Event Architecture
+
+Create modular services for:
+
+- Event data models.
+- Event retrieval.
+- Event filtering where documented.
+- Event formatting.
+- Event validation.
+
+### 3. Event Information
+
+- Use documented event sources.
+- Use verified event information.
+- Preserve event source references.
+- Clearly distinguish unavailable information.
+- Never invent events, dates, venues, or organizers.
+
+### 4. AI Integration
+
+- Reuse existing Gemini integration only where the documentation requires AI-based event assistance.
+- Use retrieved event information as context.
+- Do not allow AI to fabricate event information.
+- Preserve source attribution.
+
+### 5. UI Design
+
+Follow the established CampusGenie design system.
+
+Colours:
+- Dark Plum: #32113D
+- Ripe Plum: #702963
+- Luxury Purple: #4B206B
+- Soft Lavender: #F2EAF4
+
+Typography:
+- Playfair Display for headings.
+- Poppins for all other text.
+
+### 6. Database Preparation
+
+- Create event repository interfaces.
+- Use mock event data only for development and testing.
+- Prepare the architecture for future persistence.
+- Do not connect MongoDB.
+
+### 7. Scope Restrictions
+
+- Do not invent event registration.
+- Do not add RSVP functionality unless documented.
+- Do not introduce payment features.
+- Do not invent event data.
+- Do not connect MongoDB or Pinecone.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review event-related documentation.
+3. Review existing frontend and backend architecture.
+4. Implement modular event components.
+5. Implement event retrieval services.
+6. Integrate AI only where required.
+7. Preserve existing functionality.
+
+## TESTING
+
+Test:
+
+- Event listing.
+- Event details.
+- Empty event data.
+- Missing event fields.
+- Invalid event data.
+- Filtering where supported.
+- Retrieval errors.
+- AI responses where applicable.
+- Responsive interface.
+- Accessibility.
+
+Perform regression testing of Stages 1–11.
+
+Use ISO/IEC/IEEE 29119, ISO/IEC 25010, and WCAG 2.2 AA as reference targets.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. Events functionality.
+2. Event architecture.
+3. Data source details.
+4. Files created and modified.
+5. Tests performed.
+6. Regression results.
+7. Confirmation that live database integration was not performed.
+
+Stop after Stage 12.

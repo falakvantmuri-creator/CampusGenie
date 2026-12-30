@@ -1,0 +1,163 @@
+# STAGE 17: NOTICE SCANNER AND OCR INFRASTRUCTURE
+
+## CONTEXT
+
+Continue the CampusGenie project from Stages 1–16.
+
+Read `INDEX.md` first. Use it to locate and review documentation related to notice scanning, OCR, document extraction, supported formats, and future enhancements.
+
+## OBJECTIVE
+
+Implement a modular notice scanning and Optical Character Recognition (OCR) infrastructure that allows students to extract readable information from college notices, where supported by the documentation.
+
+## REQUIREMENTS
+
+### 1. Notice Scanner Interface
+
+Implement the documented notice scanning interface.
+
+Where required, include:
+
+- Notice upload.
+- Image selection.
+- File validation.
+- Preview.
+- Processing indicator.
+- Extracted text display.
+- Error messages.
+- Retry functionality.
+
+### 2. OCR Architecture
+
+Create separate modules for:
+
+- Image input.
+- Image validation.
+- Image preprocessing where required.
+- OCR processing.
+- Text extraction.
+- Text normalization.
+- Extraction validation.
+- Error handling.
+
+Keep OCR logic separate from UI components.
+
+### 3. OCR Processing
+
+- Use an OCR technology supported by project documentation.
+- Extract readable text from supported notice images.
+- Preserve extracted text.
+- Handle unclear or incomplete text.
+- Display extraction failures clearly.
+- Do not silently invent missing content.
+
+### 4. Notice Information Extraction
+
+Where documented, prepare structured extraction for:
+
+- Notice title.
+- Date.
+- Event information.
+- Venue.
+- Important instructions.
+- Deadlines.
+
+Only extract fields supported by the source notice.
+
+Do not treat uncertain OCR output as verified information.
+
+### 5. Gemini Integration
+
+If required by documentation:
+
+- Reuse existing Gemini services.
+- Use extracted OCR text as input context.
+- Validate structured AI output.
+- Clearly distinguish extracted text from AI-generated interpretation.
+- Do not fabricate missing notice information.
+
+### 6. Security
+
+- Validate uploaded files.
+- Restrict unsupported file types.
+- Apply appropriate file size limits.
+- Handle images safely.
+- Avoid exposing internal storage paths.
+- Avoid storing unnecessary personal information.
+
+### 7. UI Design
+
+Follow the established CampusGenie design system:
+
+- Dark Plum: #32113D
+- Ripe Plum: #702963
+- Luxury Purple: #4B206B
+- Soft Lavender: #F2EAF4
+
+Typography:
+- Playfair Display for headings.
+- Poppins for all other text.
+
+Ensure mobile and desktop compatibility.
+
+### 8. Scope Restrictions
+
+- Do not invent OCR capabilities.
+- Do not add undocumented document formats.
+- Do not introduce unrelated scanning services.
+- Do not connect MongoDB or Pinecone in this stage.
+- Do not modify existing document processing functionality unnecessarily.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review notice scanner and OCR documentation.
+3. Review Stage 10 document processing infrastructure.
+4. Review existing Gemini integration.
+5. Implement modular OCR services.
+6. Integrate the notice scanner interface.
+7. Preserve existing document and chatbot functionality.
+
+## TESTING
+
+Test:
+
+- Valid notice images.
+- Invalid image files.
+- Unsupported formats.
+- Large images.
+- Blurry images.
+- Low-quality images.
+- OCR extraction.
+- Empty OCR output.
+- Incomplete text.
+- Structured field extraction.
+- AI interpretation where applicable.
+- Error handling.
+- Responsive UI.
+- Security validation.
+
+Perform regression testing of Stages 1–16.
+
+Use:
+- ISO/IEC/IEEE 29119.
+- ISO/IEC 25010.
+- OWASP ASVS.
+- OWASP API Security Top 10.
+- WCAG 2.2 AA.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. OCR implementation.
+2. Supported image formats.
+3. OCR technology used.
+4. Notice extraction capabilities.
+5. Files created and modified.
+6. Tests performed.
+7. Regression results.
+8. Known limitations.
+9. Confirmation that live database integration was not performed.
+
+Stop after Stage 17.

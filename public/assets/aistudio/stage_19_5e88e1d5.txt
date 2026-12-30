@@ -1,0 +1,190 @@
+# STAGE 19: PINECONE INTEGRATION AND COMPLETE RAG DATABASE CONNECTIVITY
+
+## CONTEXT
+
+Continue the CampusGenie project from Stages 1–18.
+
+Read `INDEX.md` first. Review all documentation related to RAG, Pinecone, vector embeddings, document processing, retrieval, Gemini, and MongoDB.
+
+## OBJECTIVE
+
+Integrate Pinecone into the existing RAG infrastructure and establish complete document ingestion, vector storage, retrieval, and grounded AI response functionality.
+
+## REQUIREMENTS
+
+### 1. Pinecone Configuration
+
+Implement:
+
+- Pinecone client configuration.
+- Environment-based credentials.
+- Index configuration.
+- Connection handling.
+- Health checks.
+- Error handling.
+
+Never expose Pinecone credentials in frontend code.
+
+### 2. Embedding Infrastructure
+
+Implement modular services for:
+
+- Text preparation.
+- Embedding generation.
+- Embedding validation.
+- Embedding metadata.
+- Vector preparation.
+
+Use the embedding model documented and compatible with the configured Pinecone index.
+
+Ensure embedding dimensions and index configuration match.
+
+### 3. Document Ingestion
+
+Integrate Stage 10 document processing with Pinecone.
+
+Implement:
+
+- Processed document retrieval.
+- Chunk preparation.
+- Embedding generation.
+- Vector insertion.
+- Metadata association.
+- Document identifiers.
+- Duplicate handling where required.
+- Update and deletion handling where documented.
+
+### 4. Vector Retrieval
+
+Implement:
+
+- Query embedding generation.
+- Similarity search.
+- Relevant chunk retrieval.
+- Metadata filtering where documented.
+- Retrieval limits.
+- Score handling.
+- Empty result handling.
+
+### 5. RAG Integration
+
+Integrate Pinecone retrieval with the existing RAG architecture.
+
+Implement the complete workflow:
+
+1. Receive student query.
+2. Process the query.
+3. Generate query embedding.
+4. Search Pinecone.
+5. Retrieve relevant document chunks.
+6. Prepare context.
+7. Send context to Gemini.
+8. Generate grounded response.
+9. Validate response.
+10. Return source references.
+
+### 6. MongoDB Integration
+
+Reuse Stage 18 MongoDB persistence for:
+
+- Document metadata.
+- Document records.
+- Processing status.
+- Document ownership or access metadata where required.
+- Relationships between documents and vector identifiers.
+
+Keep MongoDB and Pinecone responsibilities separate.
+
+MongoDB stores structured application data.
+
+Pinecone stores vector representations and retrieval metadata.
+
+### 7. Source Attribution
+
+- Preserve document identifiers.
+- Preserve source filenames.
+- Preserve page information where available.
+- Return relevant sources with AI answers.
+- Never claim a source supports an answer unless retrieval evidence exists.
+
+### 8. Reliability and Security
+
+Implement:
+
+- Input validation.
+- Secure API configuration.
+- Error handling.
+- Timeouts.
+- Safe retries where appropriate.
+- Access restrictions.
+- Document-level authorization where required.
+- Consistent handling of deleted or updated documents.
+
+### 9. Scope Restrictions
+
+- Do not replace existing Gemini orchestration unnecessarily.
+- Do not duplicate the RAG pipeline.
+- Do not introduce unsupported embedding providers.
+- Do not expose secrets.
+- Do not modify unrelated modules.
+
+## INSTRUCTIONS
+
+1. Read `INDEX.md`.
+2. Review Pinecone and RAG documentation.
+3. Review Stages 9, 10, and 18.
+4. Verify embedding model compatibility.
+5. Configure Pinecone.
+6. Implement embedding services.
+7. Implement vector insertion and retrieval.
+8. Integrate MongoDB metadata.
+9. Connect the complete RAG workflow.
+10. Preserve existing functionality.
+
+## TESTING
+
+Test:
+
+- Pinecone connectivity.
+- Index configuration.
+- Embedding generation.
+- Embedding dimensions.
+- Vector insertion.
+- Vector retrieval.
+- Similarity search.
+- Metadata filtering.
+- Document ingestion.
+- Document updates.
+- Document deletion.
+- Empty retrieval results.
+- RAG context construction.
+- Gemini response generation.
+- Source attribution.
+- Authorization.
+- Failure recovery.
+
+Perform regression testing of Stages 1–18.
+
+Use:
+- ISO/IEC/IEEE 29119.
+- ISO/IEC 25010.
+- OWASP ASVS.
+- OWASP API Security Top 10.
+
+## COMPLETION REPORT
+
+Provide:
+
+1. Pinecone configuration.
+2. Embedding architecture.
+3. Vector storage implementation.
+4. Retrieval implementation.
+5. MongoDB integration.
+6. Complete RAG workflow.
+7. Files created and modified.
+8. Tests performed.
+9. Regression results.
+10. Security review.
+11. Known limitations.
+
+Stop after Stage 19.

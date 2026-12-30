@@ -1,0 +1,75 @@
+# STAGE 3: PREMIUM UI IMPLEMENTATION
+
+## CONTEXT
+Use the existing HTML files and supplied design documentation as the primary UI reference.
+
+Read `INDEX.md` first.
+
+## OBJECTIVE
+Implement a polished, premium, responsive CampusGenie interface while preserving existing content and functionality.
+
+## REQUIREMENTS
+
+### Colour System
+
+Use strictly these four colours:
+
+- Dark Plum: #32113D
+- Ripe Plum: #702963
+- Luxury Purple: #4B206B
+- Soft Lavender: #F2EAF4
+
+Do not introduce additional brand colours.
+
+### Typography
+
+- Playfair Display for headings.
+- Poppins for all other text.
+
+### UI Design
+
+Implement:
+- Clean layouts.
+- Premium AI-inspired appearance.
+- Consistent spacing.
+- Reusable feature cards.
+- Consistent buttons and input fields.
+- Subtle hover effects.
+- Smooth, restrained animations.
+- Responsive mobile, tablet, and desktop layouts.
+- Accessible interface elements.
+
+## INSTRUCTIONS
+
+1. Review all existing HTML and UI references.
+2. Preserve original content and feature intent.
+3. Convert existing UI into reusable components.
+4. Follow the existing architecture.
+5. Avoid adding undocumented features.
+6. Do not treat placeholder controls as implemented functionality.
+7. Do not modify backend integrations unnecessarily.
+8. Do not introduce unrelated design systems.
+
+## TESTING
+
+- Visual comparison with supplied HTML.
+- Responsive testing.
+- Component testing.
+- Navigation testing.
+- Form interaction testing.
+- Accessibility checks.
+- Regression testing of Stages 1–2.
+
+Use WCAG 2.2 AA, ISO/IEC 25010, and ISO/IEC/IEEE 29119 as reference targets.
+
+## COMPLETION REPORT
+
+Provide:
+1. UI components implemented.
+2. Design system applied.
+3. Files created and modified.
+4. Responsive testing results.
+5. Accessibility results.
+6. Regression results.
+
+Stop after Stage 3.
